@@ -37,7 +37,7 @@ rust-meta-skills/
 ├── .well-known/agent-skills/index.json      # skill 发现索引（digest 校验）
 ├── .claude-plugin/                          # Claude 插件清单
 ├── .markdownlint.toml                       # Markdown lint 配置
-└── .pre-commit-config.yaml                  # 一致性校验钩子
+└── prek.toml                                # 一致性校验钩子
 ```
 
 ## 维护
@@ -46,7 +46,7 @@ rust-meta-skills/
 `digest`（sha256），否则 `check-well-known-digest` 钩子会拒绝提交。详见 [AGENTS.md](AGENTS.md)。
 
 ```bash
-pre-commit run --all-files
+prek run --all-files
 ```
 
 ## 历史
