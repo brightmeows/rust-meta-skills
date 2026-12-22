@@ -13,7 +13,7 @@
 
 ### Always
 
-- 修改 `.md` 后通过 `pre-commit run markdownlint` 验证格式
+- 修改 `.md` 后通过 `prek run markdownlint` 验证格式
 - 修改任何 `SKILL.md` 后，重算 sha256 并同步 `.well-known/agent-skills/index.json` 的 `digest` 与 `description`（三处必须逐字一致：frontmatter、index.json、实际文件）
 - 新增/移除技能目录时，同步更新 `.well-known/agent-skills/index.json` 与 `.claude-plugin/marketplace.json`
 - 提交信息使用中文，遵循 Conventional Commits：`type(scope): subject`
@@ -22,7 +22,7 @@
 ### Ask
 
 - 需修改 `.markdownlint.toml` 配置时先确认
-- 需修改校验钩子（`.pre-commit-config.yaml`）逻辑时先确认
+- 需修改校验钩子（`prek.toml`）逻辑时先确认
 - 需要新增技能或拆分现有技能时先确认
 
 ### Never
@@ -35,7 +35,7 @@
 
 ```bash
 # 全量校验（提交前必跑）
-pre-commit run --all-files
+prek run --all-files
 
 # 修改 SKILL.md 后更新 digest
 sha256sum skills/<name>/SKILL.md
@@ -54,5 +54,5 @@ sha256sum skills/<name>/SKILL.md
 
 - 代理反复忽略某条规则 → 补充到对应边界节
 - 代理已能稳定遵循某条规则 → 从边界节移除（已内化）
-- 规则可被 hook 或 lint 强制 → 迁移到 `.pre-commit-config.yaml`，指向工具配置
+- 规则可被 hook 或 lint 强制 → 迁移到 `prek.toml`，指向工具配置
 - 边界节膨胀超过 10 条 → 审计精简，工具可强制的移出
